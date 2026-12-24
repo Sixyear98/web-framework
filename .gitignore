@@ -1,0 +1,21 @@
+# Pure Python / Node ignores
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+.ruff_cache/
+backend/logs/
+backend/dist/
+*.sqlite3
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+node_modules/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

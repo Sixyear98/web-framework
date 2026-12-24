@@ -1,0 +1,8 @@
+from django.apps import AppConfig
+
+
+class WebadminConfig(AppConfig):
+    default_auto_field = "django.db.models.BigAutoField"
+    name = "apps.webadmin"
+    label = "webadmin"
+    verbose_name = "Web Admin"

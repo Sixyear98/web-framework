@@ -1,0 +1,27 @@
+auth:
+  captchaExpired: ""
+  invalidCredential: ""
+  accountDisabled: ""
+
+validation:
+  username:
+    required: ""
+  password:
+    required: ""
+  captchaCode:
+    required: ""
+  captchaId:
+    required: ""
+
+login:
+  title: ""
+  usernamePlaceholder: ""
+  passwordPlaceholder: ""
+  captchaPlaceholder: ""
+  submit: ""
+  success: ""
+
+common:
+  logout: ""
+  confirmLogout: ""
+  tip: ""

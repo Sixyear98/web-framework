@@ -1,0 +1,25 @@
+/* 机架诊断面板视觉基调：颜色/字体 token，供 dashboard 及后续页面复用。纯变量声明，不含元素样式。 */
+:root {
+  --rack-bg: #eef1f5;
+  --rack-surface: #ffffff;
+  --rack-rail: #1c2531;
+  --rack-ink: #1b2430;
+  --rack-ink-muted: #5b6472;
+  --rack-line: #d5dce3;
+  --rack-signal: #e0932e;
+  --rack-signal-soft: #f6d9ac;
+  --rack-up: #2e9e6b;
+  --rack-up-glow: rgba(46, 158, 107, 0.18);
+  --rack-down: #d6483f;
+  --rack-down-glow: rgba(214, 72, 63, 0.18);
+
+  /* 深色导轨/面板（--rack-rail 背景）上使用的文字色阶，与浅色表面上的 --rack-ink* 对应 */
+  --rack-on-rail: #ffffff;
+  --rack-on-rail-strong: rgba(255, 255, 255, 0.85);
+  --rack-on-rail-muted: rgba(255, 255, 255, 0.6);
+  --rack-on-rail-faint: rgba(255, 255, 255, 0.45);
+  --rack-on-rail-hairline: rgba(255, 255, 255, 0.35);
+
+  --font-mono: 'IBM Plex Mono', 'Consolas', monospace;
+  --font-sans: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}

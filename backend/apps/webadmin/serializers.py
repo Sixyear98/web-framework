@@ -1,9 +1,20 @@
-"""ORM 对象 -> 前端 JSON（camelCase）。"""
+"""ORM 对象 -> 前端 JSON（camelCase）。
+
+后端数据库列使用 snake_case，前端接口约定使用 camelCase，
+本模块集中完成各模型的字典序列化，避免各视图中重复拼装字段。
+所有时间字段统一交给 fmt_time 格式化。
+"""
 
 from datetime import date, datetime
 
 
 def fmt_time(value):
+    """把 datetime/date 格式化为前端约定的字符串形式。
+
+    datetime -> `YYYY-MM-DDTHH:MM:SS`（无时区后缀，与前端展示逻辑配合）；
+    date     -> `YYYY-MM-DD`；
+    None     -> None。
+    """
     if value is None:
         return None
     if isinstance(value, datetime):
@@ -14,6 +25,7 @@ def fmt_time(value):
 
 
 def menu_to_dict(menu, children=None):
+    """菜单对象转前端结构；children 用于挂载子菜单形成树。"""
     if children is None:
         children = []
     return {
@@ -35,6 +47,11 @@ def menu_to_dict(menu, children=None):
 
 
 def user_to_dict(user, role_ids=None, include_password=False):
+    """用户对象转前端结构。
+
+    :param role_ids: 用户的角色 ID 列表（编辑表单回显用）
+    :param include_password: 是否返回密码哈希；列表/详情接口通常传 False 隐藏密码
+    """
     data = {
         "id": user.id,
         "username": user.username,
@@ -59,6 +76,13 @@ def role_to_dict(
     deny_permissions=None,
     effective_permissions=None,
 ):
+    """角色对象转前端结构。
+
+    除基础字段外还附带：
+    - menu_ids: 已授权菜单 ID；
+    - allow_permissions / deny_permissions: 角色级显式权限覆盖；
+    - effective_permissions: 计算后的最终生效权限（供前端展示/调试）。
+    """
     return {
         "id": role.id,
         "roleCode": role.role_code,
@@ -76,6 +100,7 @@ def role_to_dict(
 
 
 def config_to_dict(config):
+    """系统参数对象转前端结构。"""
     return {
         "id": config.id,
         "configName": config.config_name,
@@ -88,6 +113,7 @@ def config_to_dict(config):
 
 
 def dict_type_to_dict(dict_type):
+    """字典类型对象转前端结构。"""
     return {
         "id": dict_type.id,
         "dictName": dict_type.dict_name,
@@ -100,6 +126,7 @@ def dict_type_to_dict(dict_type):
 
 
 def dict_data_to_dict(dict_data):
+    """字典数据（选项）对象转前端结构。"""
     return {
         "id": dict_data.id,
         "dictType": dict_data.dict_type,
@@ -113,6 +140,7 @@ def dict_data_to_dict(dict_data):
 
 
 def oper_log_to_dict(row):
+    """操作日志对象转前端结构。"""
     return {
         "id": row.id,
         "title": row.title,
@@ -132,6 +160,7 @@ def oper_log_to_dict(row):
 
 
 def notice_to_dict(notice):
+    """业务公告对象转前端结构。"""
     return {
         "id": notice.id,
         "title": notice.title,
@@ -145,6 +174,7 @@ def notice_to_dict(notice):
 
 
 def page_result(records, total, page_num, page_size):
+    """统一分页响应体：records=当前页数据，total=总条数，pageNum/pageSize=分页参数。"""
     return {
         "records": records,
         "total": total,

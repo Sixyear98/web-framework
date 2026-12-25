@@ -3,7 +3,6 @@
 import base64
 import io
 import random
-import string
 import uuid
 
 from PIL import Image, ImageDraw, ImageFont
